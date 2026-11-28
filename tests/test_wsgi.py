@@ -144,9 +144,9 @@ def test_graphql_mutation_sets_input_and_returns_new_state() -> None:
 def test_graphql_route_surfaces_switch_communication_error() -> None:
     start_response, captured = _capturing_start_response()
 
-    request_body = json.dumps(
-        {"query": "{ hdmi { inputs { value } } }"}
-    ).encode("utf-8")
+    request_body = json.dumps({"query": "{ hdmi { inputs { value } } }"}).encode(
+        "utf-8"
+    )
     with patch(
         "homelab_hdmi_switch.schema.switch.get_current_input",
         side_effect=SwitchCommunicationError("device unreachable"),
