@@ -19,7 +19,7 @@ class Input:
 
 
 @strawberry.type
-class HdmiQuery:
+class Query:
     @strawberry.field
     def inputs(self) -> list[Input]:
         current = switch.get_current_input()
@@ -36,24 +36,10 @@ class HdmiQuery:
 
 
 @strawberry.type
-class HdmiMutation:
+class Mutation:
     @strawberry.field
     def set_input(self, input: HdmiInput) -> HdmiInput:
         return switch.set_input(input)
-
-
-@strawberry.type
-class Query:
-    @strawberry.field
-    def hdmi(self) -> HdmiQuery:
-        return HdmiQuery()
-
-
-@strawberry.type
-class Mutation:
-    @strawberry.field
-    def hdmi(self) -> HdmiMutation:
-        return HdmiMutation()
 
 
 schema = strawberry.federation.Schema(query=Query, mutation=Mutation)
